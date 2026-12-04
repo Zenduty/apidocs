@@ -4369,6 +4369,120 @@ paths:
             application/xml:
               example:
                 detail: Not Found.
+    patch:
+      tags:
+        - Services
+      summary: Partially update the Service object
+      description: Updates only the parameters passed in the request body and leaves the rest of the Service object unchanged. It takes the same parameters as the update request, but none of them is required, so it is the simplest way to change only the acknowledgement timeout rules of a service.
+      requestBody:
+        description: Request body parameters to change on the Service object
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServicePayload"
+            example:
+              acknowledgement_timeout_rules:
+                - mode: priority
+                  team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
+                  timeout: 900
+          application/xml:
+            schema:
+              $ref: "#/components/schemas/ServicePayload"
+            example:
+              acknowledgement_timeout_rules:
+                - mode: priority
+                  team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
+                  timeout: 900
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServicePostPut"
+              example:
+                name: Production Service
+                creation_date: "2022-07-08T12:38:50.511179Z"
+                summary: ""
+                description: This is the description for Production Service
+                unique_id: 3605fdfb-07fb-4a6c-bd05-9e557dc4ec6e
+                auto_resolve_timeout: 0
+                created_by: 216bba3d-7268-4a8e-89e9-6
+                team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
+                task_template: 8d2640ca-c6ef-45f0-be5f-61dedcf85032
+                acknowledgement_timeout: 1800
+                acknowledgement_timeout_enabled: true
+                acknowledgement_timeout_rules:
+                  - mode: priority
+                    team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
+                    team_priority_name: P1
+                    team_priority_color: magenta
+                    urgency: null
+                    timeout: 900
+                status: 1
+                escalation_policy: 9ea1f98d-b5a3-4d72-8057-2f5f3d743a44
+                team: 61010821-08aa-4098-94f8-f88f1990b54a
+                sla: b3c6af23-2b9e-414e-9706-bbf3af76828c
+                collation_time: 0
+                collation: 0
+                under_maintenance: false
+            application/xml:
+              schema:
+                $ref: "#/components/schemas/ServicePostPut"
+              example:
+                name: Production Service
+                creation_date: "2022-07-08T12:38:50.511179Z"
+                summary: ""
+                description: This is the description for Production Service
+                unique_id: 3605fdfb-07fb-4a6c-bd05-9e557dc4ec6e
+                auto_resolve_timeout: 0
+                created_by: 216bba3d-7268-4a8e-89e9-6
+                team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
+                task_template: 8d2640ca-c6ef-45f0-be5f-61dedcf85032
+                acknowledgement_timeout: 1800
+                acknowledgement_timeout_enabled: true
+                acknowledgement_timeout_rules:
+                  - mode: priority
+                    team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
+                    team_priority_name: P1
+                    team_priority_color: magenta
+                    urgency: null
+                    timeout: 900
+                status: 1
+                escalation_policy: 9ea1f98d-b5a3-4d72-8057-2f5f3d743a44
+                team: 61010821-08aa-4098-94f8-f88f1990b54a
+                sla: b3c6af23-2b9e-414e-9706-bbf3af76828c
+                collation_time: 0
+                collation: 0
+                under_maintenance: false
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              example:
+                detail: This request can not be processed.
+            application/xml:
+              example:
+                detail: This request can not be processed.
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                detail: You do not have permission to perform this action.
+            application/xml:
+              example:
+                detail: You do not have permission to perform this action.
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              example:
+                detail: Not Found.
+            application/xml:
+              example:
+                detail: Not Found.
     delete:
       tags:
         - Services
