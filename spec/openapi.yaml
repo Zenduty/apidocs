@@ -4223,7 +4223,7 @@ paths:
       tags:
         - Services
       summary: Update the Service object
-      description: Updates the specified Service object by setting the values of the parameters passed in the request body. Any parameters not provided will be left unchanged.
+      description: Updates the specified Service object by setting the values of the parameters passed in the request body. Any parameters not provided will be left unchanged. To set a different acknowledgement timeout per incident urgency or per priority, send "acknowledgement_timeout_rules" along with "acknowledgement_timeout_enabled" set to true.
       requestBody:
         description: Request body parameters to update the Service object
         required: true
@@ -4239,6 +4239,15 @@ paths:
               status: 1
               escalation_policy: 9ea1f98d-b5a3-4d72-8057-2f5f3d743a44
               sla: b3c6af23-2b9e-414e-9706-bbf3af76828c
+              acknowledgement_timeout_enabled: true
+              acknowledgement_timeout: 1800
+              acknowledgement_timeout_rules:
+                - mode: urgency
+                  urgency: 1
+                  timeout: 600
+                - mode: urgency
+                  urgency: 0
+                  timeout: -1
           application/xml:
             schema:
               $ref: "#/components/schemas/ServicePayload"
@@ -4267,7 +4276,21 @@ paths:
                 created_by: 216bba3d-7268-4a8e-89e9-6
                 team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
                 task_template: 8d2640ca-c6ef-45f0-be5f-61dedcf85032
-                acknowledgement_timeout: 0
+                acknowledgement_timeout: 1800
+                acknowledgement_timeout_enabled: true
+                acknowledgement_timeout_rules:
+                  - mode: urgency
+                    team_priority: null
+                    team_priority_name: null
+                    team_priority_color: null
+                    urgency: 1
+                    timeout: 600
+                  - mode: urgency
+                    team_priority: null
+                    team_priority_name: null
+                    team_priority_color: null
+                    urgency: 0
+                    timeout: -1
                 status: 1
                 escalation_policy: 9ea1f98d-b5a3-4d72-8057-2f5f3d743a44
                 team: 61010821-08aa-4098-94f8-f88f1990b54a
@@ -12706,6 +12729,11 @@ components:
           type: integer
           default: 0
           description: An integer that represents the timeout for acknowledging an Incident
+        acknowledgement_timeout_rules:
+          type: array
+          description: Acknowledgement timeouts set per incident urgency or per priority. An incident that matches no rule uses "acknowledgement_timeout". Empty when the service has no rules.
+          items:
+            $ref: "#/components/schemas/ServiceAckTimeoutRule"
         status:
           type: integer
           default: 1
@@ -12769,6 +12797,11 @@ components:
           type: integer
           default: 0
           description: An integer that represents the timeout for acknowledging an Incident
+        acknowledgement_timeout_rules:
+          type: array
+          description: Acknowledgement timeouts set per incident urgency or per priority. An incident that matches no rule uses "acknowledgement_timeout". Empty when the service has no rules.
+          items:
+            $ref: "#/components/schemas/ServiceAckTimeoutRule"
         status:
           type: integer
           default: 1
@@ -12829,7 +12862,14 @@ components:
         acknowledgement_timeout:
           type: integer
           default: 600
-          description: An integer that represents the acknowledgement timeout value in seconds. If an incident is acknowledged and unresolved within this time window, the incident will be retriggered. This value must be above 600 seconds.
+          description: An integer that represents the acknowledgement timeout value in seconds. If an incident is acknowledged and unresolved within this time window, the incident will be retriggered. This value must be between 600 and 2628000 seconds, or -1 to never retrigger. It is the default for incidents that match no rule in "acknowledgement_timeout_rules".
+        acknowledgement_timeout_rules:
+          type: array
+          nullable: true
+          maxItems: 100
+          description: Acknowledgement timeouts set per incident urgency or per priority, used in place of "acknowledgement_timeout" for the incidents they match. They apply only when "acknowledgement_timeout_enabled" is true. All rules of a service must use the same mode, with one rule per urgency or priority. Leave the field out to keep the existing rules, send null or an empty list to remove them, or send a list to replace them all.
+          items:
+            $ref: "#/components/schemas/ServiceAckTimeoutRule"
         status:
           type: integer
           default: 1
@@ -12852,6 +12892,41 @@ components:
           type: integer
           default: 0
           description: An integer that represents the Service object's collation_time. When collation is turned on it needs to be greater than 1 minute & less than 1440 minutes.
+
+    ServiceAckTimeoutRule:
+      type: object
+      description: An acknowledgement timeout for the incidents of a service that have a given urgency or priority
+      required:
+        - mode
+        - timeout
+      properties:
+        mode:
+          type: string
+          enum:
+            - urgency
+            - priority
+          description: A string that represents what the rule matches on. "urgency" needs the "urgency" field and "priority" needs the "team_priority" field.
+        urgency:
+          type: integer
+          nullable: true
+          description: An integer that represents the incident urgency the rule applies to. 0 is low and 1 is high. Null on a priority rule.
+        team_priority:
+          type: string
+          nullable: true
+          description: A system-generated string that represents the Priority object's unique_id. The priority must belong to the team of the service. Null on an urgency rule.
+        team_priority_name:
+          type: string
+          nullable: true
+          readOnly: true
+          description: A string that represents the Priority object's name
+        team_priority_color:
+          type: string
+          nullable: true
+          readOnly: true
+          description: A string that represents the Priority object's color
+        timeout:
+          type: integer
+          description: An integer that represents the acknowledgement timeout value in seconds for matching incidents. This value must be between 600 and 2628000 seconds, or -1 so that matching incidents are never retriggered.
 
     Integration:
       description: Integration object schema
