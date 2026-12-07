@@ -4239,6 +4239,15 @@ paths:
               status: 1
               escalation_policy: 9ea1f98d-b5a3-4d72-8057-2f5f3d743a44
               sla: b3c6af23-2b9e-414e-9706-bbf3af76828c
+              acknowledgement_timeout_enabled: true
+              acknowledgement_timeout: 1800
+              acknowledgement_timeout_rules:
+                - mode: urgency
+                  urgency: 1
+                  timeout: 600
+                - mode: urgency
+                  urgency: 0
+                  timeout: -1
           application/xml:
             schema:
               $ref: "#/components/schemas/ServicePayload"
@@ -4250,6 +4259,15 @@ paths:
               status: 1
               escalation_policy: 9ea1f98d-b5a3-4d72-8057-2f5f3d743a44
               sla: b3c6af23-2b9e-414e-9706-bbf3af76828c
+              acknowledgement_timeout_enabled: true
+              acknowledgement_timeout: 1800
+              acknowledgement_timeout_rules:
+                - mode: urgency
+                  urgency: 1
+                  timeout: 600
+                - mode: urgency
+                  urgency: 0
+                  timeout: -1
       responses:
         "200":
           description: OK
@@ -4267,7 +4285,21 @@ paths:
                 created_by: 216bba3d-7268-4a8e-89e9-6
                 team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
                 task_template: 8d2640ca-c6ef-45f0-be5f-61dedcf85032
-                acknowledgement_timeout: 0
+                acknowledgement_timeout: 1800
+                acknowledgement_timeout_enabled: true
+                acknowledgement_timeout_rules:
+                  - mode: urgency
+                    team_priority: null
+                    team_priority_name: null
+                    team_priority_color: null
+                    urgency: 1
+                    timeout: 600
+                  - mode: urgency
+                    team_priority: null
+                    team_priority_name: null
+                    team_priority_color: null
+                    urgency: 0
+                    timeout: -1
                 status: 1
                 escalation_policy: 9ea1f98d-b5a3-4d72-8057-2f5f3d743a44
                 team: 61010821-08aa-4098-94f8-f88f1990b54a
@@ -4288,7 +4320,135 @@ paths:
                 created_by: 216bba3d-7268-4a8e-89e9-6
                 team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
                 task_template: 8d2640ca-c6ef-45f0-be5f-61dedcf85032
-                acknowledgement_timeout: 0
+                acknowledgement_timeout: 1800
+                acknowledgement_timeout_enabled: true
+                acknowledgement_timeout_rules:
+                  - mode: urgency
+                    team_priority: null
+                    team_priority_name: null
+                    team_priority_color: null
+                    urgency: 1
+                    timeout: 600
+                  - mode: urgency
+                    team_priority: null
+                    team_priority_name: null
+                    team_priority_color: null
+                    urgency: 0
+                    timeout: -1
+                status: 1
+                escalation_policy: 9ea1f98d-b5a3-4d72-8057-2f5f3d743a44
+                team: 61010821-08aa-4098-94f8-f88f1990b54a
+                sla: b3c6af23-2b9e-414e-9706-bbf3af76828c
+                collation_time: 0
+                collation: 0
+                under_maintenance: false
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              example:
+                detail: This request can not be processed.
+            application/xml:
+              example:
+                detail: This request can not be processed.
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                detail: You do not have permission to perform this action.
+            application/xml:
+              example:
+                detail: You do not have permission to perform this action.
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              example:
+                detail: Not Found.
+            application/xml:
+              example:
+                detail: Not Found.
+    patch:
+      tags:
+        - Services
+      summary: Partially update the Service object
+      description: Updates only the parameters passed in the request body. It takes the same parameters as the update request, but none of them is required.
+      requestBody:
+        description: Request body parameters to change on the Service object
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServicePayload"
+            example:
+              acknowledgement_timeout_rules:
+                - mode: priority
+                  team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
+                  timeout: 900
+          application/xml:
+            schema:
+              $ref: "#/components/schemas/ServicePayload"
+            example:
+              acknowledgement_timeout_rules:
+                - mode: priority
+                  team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
+                  timeout: 900
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServicePostPut"
+              example:
+                name: Production Service
+                creation_date: "2022-07-08T12:38:50.511179Z"
+                summary: ""
+                description: This is the description for Production Service
+                unique_id: 3605fdfb-07fb-4a6c-bd05-9e557dc4ec6e
+                auto_resolve_timeout: 0
+                created_by: 216bba3d-7268-4a8e-89e9-6
+                team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
+                task_template: 8d2640ca-c6ef-45f0-be5f-61dedcf85032
+                acknowledgement_timeout: 1800
+                acknowledgement_timeout_enabled: true
+                acknowledgement_timeout_rules:
+                  - mode: priority
+                    team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
+                    team_priority_name: P1
+                    team_priority_color: magenta
+                    urgency: null
+                    timeout: 900
+                status: 1
+                escalation_policy: 9ea1f98d-b5a3-4d72-8057-2f5f3d743a44
+                team: 61010821-08aa-4098-94f8-f88f1990b54a
+                sla: b3c6af23-2b9e-414e-9706-bbf3af76828c
+                collation_time: 0
+                collation: 0
+                under_maintenance: false
+            application/xml:
+              schema:
+                $ref: "#/components/schemas/ServicePostPut"
+              example:
+                name: Production Service
+                creation_date: "2022-07-08T12:38:50.511179Z"
+                summary: ""
+                description: This is the description for Production Service
+                unique_id: 3605fdfb-07fb-4a6c-bd05-9e557dc4ec6e
+                auto_resolve_timeout: 0
+                created_by: 216bba3d-7268-4a8e-89e9-6
+                team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
+                task_template: 8d2640ca-c6ef-45f0-be5f-61dedcf85032
+                acknowledgement_timeout: 1800
+                acknowledgement_timeout_enabled: true
+                acknowledgement_timeout_rules:
+                  - mode: priority
+                    team_priority: 6d100d52-998b-41c8-8928-a7e3aa68e329
+                    team_priority_name: P1
+                    team_priority_color: magenta
+                    urgency: null
+                    timeout: 900
                 status: 1
                 escalation_policy: 9ea1f98d-b5a3-4d72-8057-2f5f3d743a44
                 team: 61010821-08aa-4098-94f8-f88f1990b54a
@@ -12702,10 +12862,19 @@ components:
         task_template:
           type: string
           description: A system-generated string that represents the Task Template object's unique_id
-        acknowlegement_timeout:
+        acknowledgement_timeout:
           type: integer
           default: 0
           description: An integer that represents the timeout for acknowledging an Incident
+        acknowledgement_timeout_enabled:
+          type: boolean
+          default: false
+          description: A boolean flag that represents whether the acknowledgement timeout is enabled for the service
+        acknowledgement_timeout_rules:
+          type: array
+          description: An array of acknowledgement timeout rules set per incident urgency or per priority
+          items:
+            $ref: "#/components/schemas/ServiceAckTimeoutRule"
         status:
           type: integer
           default: 1
@@ -12765,10 +12934,19 @@ components:
         task_template:
           type: string
           description: A system-generated string that represents the Task Template object's unique_id
-        acknowlegement_timeout:
+        acknowledgement_timeout:
           type: integer
           default: 0
           description: An integer that represents the timeout for acknowledging an Incident
+        acknowledgement_timeout_enabled:
+          type: boolean
+          default: false
+          description: A boolean flag that represents whether the acknowledgement timeout is enabled for the service
+        acknowledgement_timeout_rules:
+          type: array
+          description: An array of acknowledgement timeout rules set per incident urgency or per priority
+          items:
+            $ref: "#/components/schemas/ServiceAckTimeoutRule"
         status:
           type: integer
           default: 1
@@ -12828,8 +13006,15 @@ components:
           description: An boolean flag that represents whether a service has acknowledgement timeout is enabled. If true, the "acknowledgement_timeout" field value needs to be set
         acknowledgement_timeout:
           type: integer
-          default: 600
-          description: An integer that represents the acknowledgement timeout value in seconds. If an incident is acknowledged and unresolved within this time window, the incident will be retriggered. This value must be above 600 seconds.
+          default: 0
+          description: An integer that represents the acknowledgement timeout value in seconds. If an incident is acknowledged and unresolved within this time window, the incident will be retriggered. This value must be between 600 and 2628000 seconds, or -1 to never retrigger.
+        acknowledgement_timeout_rules:
+          type: array
+          nullable: true
+          maxItems: 100
+          description: An array of acknowledgement timeout rules set per incident urgency or per priority, used in place of "acknowledgement_timeout" for the incidents they match when "acknowledgement_timeout_enabled" is true. All rules must use the same mode, with one rule per urgency or priority. The list replaces the existing rules, and an empty list removes them.
+          items:
+            $ref: "#/components/schemas/ServiceAckTimeoutRule"
         status:
           type: integer
           default: 1
@@ -12852,6 +13037,45 @@ components:
           type: integer
           default: 0
           description: An integer that represents the Service object's collation_time. When collation is turned on it needs to be greater than 1 minute & less than 1440 minutes.
+
+    ServiceAckTimeoutRule:
+      type: object
+      description: Acknowledgement timeout rule object schema
+      required:
+        - mode
+        - timeout
+      properties:
+        mode:
+          type: string
+          enum:
+            - urgency
+            - priority
+          description: A string that represents what the rule matches on. "urgency" needs the "urgency" field and "priority" needs the "team_priority" field.
+        urgency:
+          type: integer
+          nullable: true
+          enum:
+            - 0
+            - 1
+            - null
+          description: An integer that represents the incident urgency the rule applies to. 0 is low and 1 is high.
+        team_priority:
+          type: string
+          nullable: true
+          description: A system-generated string that represents the Priority object's unique_id
+        team_priority_name:
+          type: string
+          nullable: true
+          readOnly: true
+          description: A string that represents the Priority object's name
+        team_priority_color:
+          type: string
+          nullable: true
+          readOnly: true
+          description: A string that represents the Priority object's color
+        timeout:
+          type: integer
+          description: An integer that represents the acknowledgement timeout value in seconds. This value must be between 600 and 2628000 seconds, or -1 to never retrigger.
 
     Integration:
       description: Integration object schema
