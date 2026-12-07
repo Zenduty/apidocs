@@ -4223,7 +4223,7 @@ paths:
       tags:
         - Services
       summary: Update the Service object
-      description: Updates the specified Service object by setting the values of the parameters passed in the request body. Any parameters not provided will be left unchanged. To set a different acknowledgement timeout per incident urgency or per priority, send "acknowledgement_timeout_rules" along with "acknowledgement_timeout_enabled" set to true.
+      description: Updates the specified Service object by setting the values of the parameters passed in the request body. Any parameters not provided will be left unchanged.
       requestBody:
         description: Request body parameters to update the Service object
         required: true
@@ -4373,7 +4373,7 @@ paths:
       tags:
         - Services
       summary: Partially update the Service object
-      description: Updates only the parameters passed in the request body and leaves the rest of the Service object unchanged. It takes the same parameters as the update request, but none of them is required, so it is the simplest way to change only the acknowledgement timeout rules of a service.
+      description: Updates only the parameters passed in the request body. It takes the same parameters as the update request, but none of them is required.
       requestBody:
         description: Request body parameters to change on the Service object
         required: true
@@ -12872,7 +12872,7 @@ components:
           description: A boolean flag that represents whether the acknowledgement timeout is enabled for the service
         acknowledgement_timeout_rules:
           type: array
-          description: Acknowledgement timeouts set per incident urgency or per priority. An incident that matches no rule uses "acknowledgement_timeout". Empty when the service has no rules.
+          description: An array of acknowledgement timeout rules set per incident urgency or per priority
           items:
             $ref: "#/components/schemas/ServiceAckTimeoutRule"
         status:
@@ -12944,7 +12944,7 @@ components:
           description: A boolean flag that represents whether the acknowledgement timeout is enabled for the service
         acknowledgement_timeout_rules:
           type: array
-          description: Acknowledgement timeouts set per incident urgency or per priority. An incident that matches no rule uses "acknowledgement_timeout". Empty when the service has no rules.
+          description: An array of acknowledgement timeout rules set per incident urgency or per priority
           items:
             $ref: "#/components/schemas/ServiceAckTimeoutRule"
         status:
@@ -13007,12 +13007,12 @@ components:
         acknowledgement_timeout:
           type: integer
           default: 0
-          description: An integer that represents the acknowledgement timeout value in seconds. If an incident is acknowledged and unresolved within this time window, the incident will be retriggered. When "acknowledgement_timeout_enabled" is true, or a value other than 0 is sent, it must be between 600 and 2628000 seconds, or -1 to never retrigger. It is the default for incidents that match no rule in "acknowledgement_timeout_rules".
+          description: An integer that represents the acknowledgement timeout value in seconds. If an incident is acknowledged and unresolved within this time window, the incident will be retriggered. This value must be between 600 and 2628000 seconds, or -1 to never retrigger.
         acknowledgement_timeout_rules:
           type: array
           nullable: true
           maxItems: 100
-          description: Acknowledgement timeouts set per incident urgency or per priority, used in place of "acknowledgement_timeout" for the incidents they match. They apply only when "acknowledgement_timeout_enabled" is true. All rules of a service must use the same mode, with one rule per urgency or priority. Leave the field out to keep the existing rules, send null or an empty list to remove them, or send a list to replace them all. If the timeout is enabled and the service holds an "acknowledgement_timeout" below 600, which older services can, a request that sends rules returns 400 unless it also sends a valid "acknowledgement_timeout".
+          description: An array of acknowledgement timeout rules set per incident urgency or per priority, used in place of "acknowledgement_timeout" for the incidents they match when "acknowledgement_timeout_enabled" is true. All rules must use the same mode, with one rule per urgency or priority. The list replaces the existing rules, and an empty list removes them.
           items:
             $ref: "#/components/schemas/ServiceAckTimeoutRule"
         status:
@@ -13040,7 +13040,7 @@ components:
 
     ServiceAckTimeoutRule:
       type: object
-      description: An acknowledgement timeout for the incidents of a service that have a given urgency or priority
+      description: Acknowledgement timeout rule object schema
       required:
         - mode
         - timeout
@@ -13058,11 +13058,11 @@ components:
             - 0
             - 1
             - null
-          description: An integer that represents the incident urgency the rule applies to. 0 is low and 1 is high. Null on a priority rule.
+          description: An integer that represents the incident urgency the rule applies to. 0 is low and 1 is high.
         team_priority:
           type: string
           nullable: true
-          description: A system-generated string that represents the Priority object's unique_id. The priority must belong to the team of the service. Null on an urgency rule.
+          description: A system-generated string that represents the Priority object's unique_id
         team_priority_name:
           type: string
           nullable: true
@@ -13075,7 +13075,7 @@ components:
           description: A string that represents the Priority object's color
         timeout:
           type: integer
-          description: An integer that represents the acknowledgement timeout value in seconds for matching incidents. This value must be between 600 and 2628000 seconds, or -1 so that matching incidents are never retriggered.
+          description: An integer that represents the acknowledgement timeout value in seconds. This value must be between 600 and 2628000 seconds, or -1 to never retrigger.
 
     Integration:
       description: Integration object schema
