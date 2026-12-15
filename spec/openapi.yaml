@@ -3421,6 +3421,75 @@ paths:
               example:
                 detail: Not Found.
 
+  "/api/v2/account/teams/{team_id}/schedules/{schedule_id}/overrides/{override_id}/":
+    parameters:
+      - name: "team_id"
+        in: path
+        description: unique_id of the Team object
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: "schedule_id"
+        in: path
+        description: unique_id of the Schedule object
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: "override_id"
+        in: path
+        description: unique_id of the Schedule Override object
+        schema:
+          type: string
+          format: uuid
+        required: true
+    delete:
+      tags:
+        - Schedule Overrides
+      summary: Delete the Schedule Override object
+      description: Deletes the specified Schedule Override object permanently. The request has no body, and a successful response returns no content. The override can be deleted by the user who created it, a manager of the team, an account owner or admin, or anyone granted the `schedule_write` permission through a custom role or the team's permissions.
+      responses:
+        "204":
+          description: Success. The Schedule Override object is deleted and the response has no body.
+        "403":
+          description: Forbidden. The API token is missing or invalid, or the user is not allowed to delete this Schedule Override object.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ErrorDetail"
+                  - $ref: "#/components/schemas/InvalidTokenError"
+              examples:
+                not_allowed:
+                  summary: User is not allowed to delete this override
+                  value:
+                    detail: You do not have permission to perform this action.
+                missing_token:
+                  summary: No API token in the request
+                  value:
+                    detail: Authentication credentials were not provided.
+                invalid_token:
+                  summary: API token is invalid or inactive
+                  value:
+                    error: Invalid or Inactive Token
+                    is_authenticated: "False"
+        "404":
+          description: Not Found. The Team object does not exist, or the Schedule object has no Schedule Override object with this unique_id.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDetail"
+              examples:
+                override_not_found:
+                  summary: No such override on this schedule
+                  value:
+                    detail: Not found.
+                team_not_found:
+                  summary: No such team
+                  value:
+                    detail: Team does not exist
+
   "/api/account/teams/{}/escalation_policies/":
     parameters:
       - name: "team_id"
@@ -14827,6 +14896,30 @@ components:
         unique_id:
           type: string
           description: A system-generated string that represents the Schedule Overrides object's unique_id
+
+    ErrorDetail:
+      type: object
+      description: Error response object schema
+      required:
+        - detail
+      properties:
+        detail:
+          type: string
+          description: A string that explains why the request failed
+
+    InvalidTokenError:
+      type: object
+      description: Error response object schema for an invalid or inactive API token
+      required:
+        - error
+        - is_authenticated
+      properties:
+        error:
+          type: string
+          description: A string that explains why the API token was rejected
+        is_authenticated:
+          type: string
+          description: The string "False"
 
     EP_Rule:
       type: object
